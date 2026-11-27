@@ -27,10 +27,10 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'highline', '~> 2.0'
 
   s.post_install_message = <<~MSG
-    The BPMN2 target uses bpmnexport from cpee-layout (Node.js >= 22.22). By
-    default npx fetches it on first use. To avoid that, run
+    The BPMN2 target uses cpee-bpmnexport from cpee-layout 2 (Node.js >= 22.22).
+    By default npx fetches it on first use. To avoid that, run
       npm install -g cpee-layout
-    and set ":bpmnexport: bpmnexport" in trans.conf of your service
+    and set ":bpmnexport: cpee-bpmnexport" in trans.conf of your service
     (scaffolded with cpee-trans new DIR).
   MSG
 end

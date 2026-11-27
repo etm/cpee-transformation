@@ -43,7 +43,7 @@ require_relative '../lib/cpee/transformation/transformer' rescue nil
 require_relative '../lib/cpee/transformation/cpee' rescue nil
 require_relative '../lib/cpee/transformation/bpmn2' rescue nil
 
-# bpmnexport from cpee-layout, configured as for the server, see Target::BPMN2
+# cpee-bpmnexport from cpee-layout, configured as for the server, see Target::BPMN2
 conf = File.join(__dir__,'..','server','trans.conf')
 CPEE::Transformation::Target::BPMN2.opts = {
   :basepath => File.dirname(conf)

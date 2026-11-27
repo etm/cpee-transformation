@@ -47,24 +47,24 @@ curl -F 'description=@model.xml;type=text/xml' -F 'type=description' http://loca
 
 ### BPMN2 target
 
-The BPMN2 target generates the CPEE model and lays it out with `bpmnexport`
-from [cpee-layout](https://github.com/etm/cpee-layout), so the result is BPMN
-with diagram interchange, laid out as drawn by cpee-layout. How `bpmnexport` is
+The BPMN2 target generates the CPEE model and lays it out with `cpee-bpmnexport`
+from [cpee-layout](https://github.com/etm/cpee-layout) 2, so the result is BPMN
+with diagram interchange, laid out as drawn by cpee-layout. How `cpee-bpmnexport` is
 run is set in `trans.conf`. The default (also without a setting) is
 
 ```yaml
-:bpmnexport: npx -y -p cpee-layout@^1.2.0 bpmnexport
+:bpmnexport: npx -y -p cpee-layout@^2.0.0 cpee-bpmnexport
 ```
 
 and after `npm install -g cpee-layout` it can be
 
 ```yaml
-:bpmnexport: bpmnexport
+:bpmnexport: cpee-bpmnexport
 ```
 
 A command name is searched in `PATH`, a path (containing `/`) is relative to
 the directory of `trans`, `~` works too, e.g.
-`~/Projects/cpee-layout/bin/bpmnexport` for a checkout. Arguments may follow.
+`~/Projects/cpee-layout/bin/cpee-bpmnexport` for a checkout. Arguments may follow.
 
 The layout direction follows the model: the cockpit sets `dir="lr"` or
 `dir="td"` on the `<description>` root, depending on its theme, and `-lr` is
@@ -72,4 +72,4 @@ added for `dir="lr"`. Putting `-lr` into `trans.conf` makes every BPMN left to
 right.
 
 `tools/trans_cpee-to-bpmn2 FNAME` does the same on the command line, using the
-`server/trans.conf` of the gem. If `bpmnexport` can't be run or fails, the request returns 500.
+`server/trans.conf` of the gem. If `cpee-bpmnexport` can't be run or fails, the request returns 500.

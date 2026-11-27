@@ -149,14 +149,14 @@ module CPEE
 
     module Target #{{{
 
-      # bpmnexport from cpee-layout (npm install -g cpee-layout) lays out the
+      # cpee-bpmnexport from cpee-layout (npm install -g cpee-layout) lays out the
       # generated CPEE model as drawn and writes it as BPMN with diagram
       # interchange. opts[:bpmnexport] (trans.conf) is a command name, searched
       # in PATH, or a path, relative to the server dir, optionally followed by
       # arguments. By default npx fetches cpee-layout on first use. -lr is added
       # when the source model has dir="lr" (set by the cockpit from its theme).
       class BPMN2 < Default
-        BPMNEXPORT = 'npx -y -p cpee-layout@^1.2.0 bpmnexport'
+        BPMNEXPORT = 'npx -y -p cpee-layout@^2.0.0 cpee-bpmnexport'
 
         class << self
           attr_accessor :opts
