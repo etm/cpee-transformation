@@ -154,7 +154,7 @@ module CPEE
       # interchange. opts[:bpmnexport] (trans.conf) is a command name, searched
       # in PATH, or a path, relative to the server dir, optionally followed by
       # arguments. By default npx fetches cpee-layout on first use. -lr is added
-      # when the source model has dir="lr" (set by the cockpit from its theme).
+      # when the source model is left to right (see Source::CPEE).
       class BPMN2 < Default
         BPMNEXPORT = 'npx -y -p cpee-layout@^2.0.0 cpee-bpmnexport'
 

@@ -66,10 +66,11 @@ A command name is searched in `PATH`, a path (containing `/`) is relative to
 the directory of `trans`, `~` works too, e.g.
 `~/Projects/cpee-layout/bin/cpee-bpmnexport` for a checkout. Arguments may follow.
 
-The layout direction follows the model: the cockpit sets `dir="lr"` or
-`dir="td"` on the `<description>` root, depending on its theme, and `-lr` is
-added for `dir="lr"`. Putting `-lr` into `trans.conf` makes every BPMN left to
-right.
+The layout direction follows the theme: selecting a theme sets the attribute
+`theme_direction` (`lr` or `td`) of the instance, and the engine sends it as
+`dir` on the `<description>` root. `-lr` is added for `lr`. For a testset,
+`theme_direction` is read from its attributes. Putting `-lr` into `trans.conf`
+makes every BPMN left to right.
 
 `tools/trans_cpee-to-bpmn2 FNAME` does the same on the command line, using the
 `server/trans.conf` of the gem. If `cpee-bpmnexport` can't be run or fails, the request returns 500.

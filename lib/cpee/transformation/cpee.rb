@@ -202,7 +202,11 @@ module CPEE
           doc.register_namespace :d, 'http://cpee.org/ns/description/1.0'
           # a model (root description) or a testset, which contains it
           root = doc.find('//d:description').first || doc.root
-          @dir = root.attributes['dir'] == 'lr' ? 'lr' : 'td' # layout direction of the cockpit theme
+          # layout direction of the cockpit theme: an attribute of a testset. for a
+          # model the engine sets dir, old testsets have it as well
+          dir = doc.find('string(/*[local-name()="testset"]/*[local-name()="attributes"]/*[local-name()="theme_direction"])')
+          dir = root.attributes['dir'] if dir.empty?
+          @dir = dir == 'lr' ? 'lr' : 'td'
           bn = dive(root)
           ne = Node.new(self.object_id,Digest::MD5.hexdigest(Kernel::rand().to_s),:endEvent,'',1,0)
           @graph.add_node ne
