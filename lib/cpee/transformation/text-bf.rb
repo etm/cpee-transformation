@@ -29,7 +29,7 @@ module CPEE
         def generate
           res = "The process contains the following main elements:\n"
           generate_after_list(@tree,res)
-          res << "After this the process ends."
+          res << "\nAfter this the process ends."
           res
         end
 
@@ -101,14 +101,14 @@ module CPEE
                 else
                   res << get_next("a loop, which starts if the condition \"#{node.sub[0].condition.join(' and ')}\" is met, furthermore referred to as L#{loop}.")
                 end
-                post << ["The loop L#{loop} contains the following elements:\n", node.sub[0] ]
+                post << ["\nThe loop L#{loop} contains the following elements:\n", node.sub[0] ]
               else
                 if node.sub[0].condition.empty?
                   res << get_next("the start of a loop, furthermore referred to as L#{loop}.\n    If the loop ends,\n    L#{loop} is visited again.")
                 else
                   res << get_next("the start of a loop, furthermore referred to as L#{loop}.\n    If the loop ends, and the condition \"#{node.sub[0].condition.join(' and ')}\" is met,\n    L#{loop} is visited again.")
                 end
-                post << ["The loop L#{loop} contains the following elements:\n", node.sub[0] ]
+                post << ["\nThe loop L#{loop} contains the following elements:\n", node.sub[0] ]
               end
             end
             if node.sub.length == 2 && node.sub[1].condition.empty? && ((node.sub[1].length == 1 && node.sub[1][0].class.name.gsub(/\w+:+/,'') == 'Break') ||  node.sub[1].length == 0)
@@ -138,10 +138,8 @@ module CPEE
                 res << get_next("a task with the id a#{node.niceid}")
               end
               if node.arguments.length > 0
-                res << "It is called with the following arguments: "
-                node.arguments.each do |k,v|
-                  res << "#{k} is \"#{v}\""
-                end
+                params = node.arguments.map { |k,v| "#{k} is \"#{v}\"" }
+                res << "    It is called with the following arguments: #{params.join(', ')}.\n"
               end
             end
             [nil]
@@ -168,7 +166,7 @@ module CPEE
               ltext << "a complex gateway with #{node.sub.length} branches. "
             end
             node.sub.each_with_index do |branch,index|
-              post << ["The #{get_num(index)} branch of PG#{parallel} contains the following elements:\n", branch ]
+              post << ["\nThe #{get_num(index)} branch of PG#{parallel} contains the following elements:\n", branch ]
             end
             res << get_next(ltext)
             post
@@ -187,7 +185,7 @@ module CPEE
               else
                 ntext << '' # empty condition.
               end
-              post << [ "The #{get_num(index)} branch of D#{decision} contains the following elements:\n", branch ]
+              post << [ "\nThe #{get_num(index)} branch of D#{decision} contains the following elements:\n", branch ]
             end
             res << get_next(ntext)
             # if ### default branch handling
