@@ -28,8 +28,12 @@ module CPEE
 
         def generate
           res = ""
-          generate_in_list(@tree,res)
-          res.sub!(/.\s*$/,', and the process ends.')
+          visible(@tree).each do |e|
+            res.rstrip!
+            res << "\n\n" unless res.empty?
+            generate_in_list([e],res)
+          end
+          res.sub!(/.\s*\z/,', and the process ends.')
           res
         end
 
