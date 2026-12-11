@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name             = "cpee-transformation"
-  s.version          = "1.1.3"
+  s.version          = "1.1.4"
   s.platform         = Gem::Platform::RUBY
   s.license          = "LGPL-3.0-or-later"
   s.summary          = "CPEE Transformation between different formats"
