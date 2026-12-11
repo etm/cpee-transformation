@@ -115,16 +115,20 @@ module CPEE
                 else
                   res << get_next("a loop, which starts if the condition \"#{node.sub[0].condition.join(' and ')}\" is met,")
                 end
-                generate_in_list(node.sub[0],res)
               else
                 res << get_next("the start of a loop")
-                generate_in_list(node.sub[0],res)
+              end
+              orig = reset_where "in the loop", visible(node.sub[0]).length
+              generate_in_list(node.sub[0],res)
+              restore_where orig
+              if node.mode != :pre_test
                 if node.sub[0].condition.empty?
                   res << "If we reach this point we loop back. "
                 else
                   res << "After this we loop back, if the condition \"#{node.sub[0].condition.join(' and ')}\" evaluates to true. "
                 end
               end
+              res << "Following this, the loop is finished. "
             end
             if node.sub.length == 2 && node.sub[1].condition.empty? && ((node.sub[1].length == 1 && node.sub[1][0].class.name.gsub(/\w+:+/,'') == 'Break') ||  node.sub[1].length == 0)
               logic.call
