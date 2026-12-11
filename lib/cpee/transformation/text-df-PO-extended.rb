@@ -59,7 +59,7 @@ module CPEE
               "The only entry #{@where.nil? ? '' : @where + ' ' }is #{what}. "
             else
               if @first == 1 && !@where.nil?
-                "The first entry in #{@where.nil? ? '' : @where + ' '}is #{what}. "
+                "The first entry #{@where} is #{what}. "
               elsif @first == 1 && @where.nil?
                 "First, #{what} occurs. "
               else
